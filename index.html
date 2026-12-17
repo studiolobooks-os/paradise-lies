@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paradise Lies — Amy</title>
+<meta name="claude:search" content="A swipeable comic reader for the Paradise Lies episode Amy: The Last 72 Hours, part of the Mask Originals 360° Series Universe. Readers swipe through six comic pages, text Amy in an in-character chat with a dying phone battery, and browse the series, figurines and partner info from a fixed bottom bar. Night violet and neon pink, like a webtoon viewer with a messaging app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Playfair+Display:ital,wght@1,600&family=Kaushan+Script&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0612;--band:#150a20;--ink:#f6eef8;--mute:#b9a7c6;--acc:#f70a66;--line:#3a1d4d;--vio:#3b0f4a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--band);border-bottom:1px solid var(--line)}
+header{background:linear-gradient(90deg,var(--band),var(--vio))}
+header h1{margin:0;font:italic 600 22px/1.05 "Playfair Display",serif;letter-spacing:.06em}
+header h1 span{color:var(--acc);font:400 24px/1 "Kaushan Script",cursive;letter-spacing:0;margin-inline-start:4px}
+header small{color:var(--mute);font-size:14px}
+#count{margin-inline-start:auto;font-weight:600;font-variant-numeric:tabular-nums}
+#bar{height:3px;background:var(--line)}#bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+</style>
+<header><h1>PARADISE <span>Lies</span></h1><small>Amy · The Last 72 Hours</small><div id="count">1 / 6</div></header>
+<div id="bar"><i></i></div>
+
+<style>
+main{flex:1;position:relative;display:flex;min-height:0}
+#track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+#track::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:10px}
+.pg img{display:block;max-width:100%;max-height:calc(100svh - 210px);width:auto;height:auto;border-radius:4px;box-shadow:0 10px 40px #000a;user-select:none;-webkit-user-drag:none}
+.nav{position:absolute;top:50%;translate:0 -50%;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#150a20cc;font-size:22px;display:grid;place-items:center}
+.nav:disabled{opacity:.25;cursor:default}
+#prev{left:12px}#next{right:12px}
+@media(max-width:700px){.nav{display:none}.pg{padding:6px}}
+.end{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 30%,#4a1258 0,var(--bg) 72%)}
+.end div{max-width:440px;text-align:center}
+.end h2{font:800 38px/1.1 Montserrat,sans-serif;letter-spacing:.04em;margin:0 0 8px}
+.end h2 b{color:var(--acc);font-weight:400}
+.end p{color:var(--mute);margin:0 0 22px}
+.cta{display:block;width:100%;padding:14px;border-radius:10px;margin-bottom:10px;border:1px solid var(--line);background:var(--band);font-weight:600;text-decoration:none;color:var(--ink)}
+.cta.main{background:var(--acc);border-color:var(--acc);color:#fff;font-size:18px;box-shadow:0 0 24px #f70a6666}
+#note{min-height:1.5em;font-size:14px;color:var(--acc)}
+.proto{font:800 12px/1.4 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:18px}
+.cta em{font-style:normal;font-size:13px;font-weight:600;color:var(--mute);margin-inline-start:6px}
+</style>
+<main>
+  <div id="track" tabindex="0" aria-label="Comic pages"></div>
+  <button class="nav" id="prev" aria-label="Previous page">‹</button>
+  <button class="nav" id="next" aria-label="Next page">›</button>
+</main>
+
+<style>
+footer{display:flex;justify-content:center;gap:8px;padding:10px}
+footer button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:var(--line)}
+footer button[aria-current=true]{background:var(--acc);width:24px;border-radius:5px}
+</style>
+<footer id="dots"></footer>
+<style>
+#showcase{display:none;flex:1;min-height:0;align-items:center;justify-content:center;padding:12px;overflow:hidden}
+#showcase img{display:block;max-width:min(100%,1100px);max-height:100%;width:auto;height:auto;min-height:0;border-radius:12px;box-shadow:0 10px 50px #000c;object-fit:contain}
+#showcase img.poster{max-width:100%;border-radius:8px}
+body.bk main,body.bk #dots{display:none}body.bk #showcase{display:flex}body.bk #count,body.bk #bar{visibility:hidden}
+</style>
+<div id="showcase"><img id="scimg" src="p/books.webp" alt=""></div>
+
+<style>
+#u{position:sticky;bottom:0;z-index:5;background:linear-gradient(90deg,#150a20,#2b0d38 60%,#4a0a33);border-top:1px solid var(--acc)}
+#u .row{display:flex;align-items:center;gap:14px;padding:8px 14px;max-width:1240px;margin:auto}
+#u .brand{line-height:1.1;flex:none}
+#u .brand b{display:block;font:800 17px/1.1 Montserrat,sans-serif;letter-spacing:.08em}
+#u .brand b span{color:var(--acc)}
+#u .brand small{color:var(--mute);font-size:13px}
+#u nav{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+#u nav button{border:1px solid var(--line);background:#0008;border-radius:999px;padding:9px 14px;min-height:44px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:7px}
+#u nav button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+#u nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#u .pro{flex:none;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 16px;min-height:44px;font-weight:700}
+#sheet{display:none;max-width:1240px;margin:auto;padding:14px 16px 4px;color:var(--ink)}
+#sheet.on{display:flex;gap:16px;align-items:flex-end}
+#figimg{width:130px;height:auto;border-radius:10px;border:1px solid var(--line);flex:none}
+#figimg[hidden],#bk[hidden],#watch[hidden]{display:none}
+#figimg.wide{width:240px}
+@media(max-width:700px){#figimg.wide{width:150px}#sheet.on{flex-wrap:wrap}}
+@media(max-width:700px){#figimg{width:96px}}
+#sheet h3{margin:0 0 4px;font:italic 600 24px/1.1 "Playfair Display",serif}
+#sheet p{margin:0 0 6px;color:var(--mute);max-width:70ch}
+#sheet a em{font-style:normal;font-size:13px;margin-inline-start:8px;opacity:.8}
+#sheet a{display:inline-flex;align-items:center;min-height:44px;margin:4px 0 6px;padding:0 18px;border-radius:8px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none}
+#sheet a[hidden]{display:none}
+@media(max-width:700px){header small,#u .brand small,#u nav button span,#u .pro{display:none}#u .row{flex-wrap:wrap;gap:6px;padding:6px 10px}#u .brand{width:100%;text-align:center}#u .brand b{font-size:12px}#u nav{justify-content:space-between;flex-wrap:nowrap}#u nav button{padding:0;width:52px;justify-content:center}}
+</style>
+<section id="u" aria-label="Paradise Lies 360° universe">
+  <div id="sheet" aria-live="polite"><img id="figimg" src="p/fig-amy.webp" alt="Amy figurine on its Miami base" hidden><div><h3></h3><p></p><a class="shop" href="#" hidden>Order the figurines</a><a id="watch" href="https://studiolo.world/paradise-lies" target="_blank" rel="noopener" hidden>Watch the episodes</a><span id="bk" hidden><a class="soon" href="#">Order the comic<em>Coming soon</em></a> <a class="soon" href="#">Order the novel<em>Coming soon</em></a></span></div></div>
+  <div class="row">
+    <div class="brand"><b>360° <span>SERIES</span> UNIVERSE</b><small>Paradise Lies · Mask Originals</small></div>
+    <nav id="uni"></nav>
+    <button class="pro" id="pro">For platforms</button>
+  </div>
+</section>
+
+<style>
+#ping{position:fixed;right:16px;bottom:96px;z-index:15;display:none;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;border:1px solid var(--acc);background:#150a20f2;box-shadow:0 8px 30px #000c;font-weight:600;animation:pop .4s ease-out}
+#ping.on{display:flex}
+#ping img,#chat .hd img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+#ping i{font-style:normal;background:var(--acc);color:#fff;border-radius:999px;padding:0 7px;font-size:13px}
+@keyframes pop{from{transform:translateY(20px) scale(.9);opacity:0}}
+#chat{position:fixed;right:16px;bottom:84px;width:380px;height:min(620px,calc(100svh - 110px));z-index:20;display:none;flex-direction:column;background:linear-gradient(180deg,#150a20,#0a0612 40%);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 20px 60px #000e}
+#chat.on{display:flex}
+@media(max-width:700px){#chat{inset:0;width:auto;height:auto;border-radius:0;border:0}#ping{bottom:84px}}
+#chat .hd{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--band);border-bottom:1px solid var(--line)}
+#chat .hd b{display:block;font-size:17px}
+#chat .hd small{display:block;color:var(--mute);font-size:13px}
+#chat .hd small.w{color:var(--acc)}
+#bat{margin-inline-start:auto;display:flex;align-items:center;gap:5px;color:var(--acc);font-weight:600;font-size:14px}#bat svg{width:26px;height:12px;fill:none;stroke:currentColor}#batf{fill:currentColor;stroke:none}
+#chat .x{width:44px;height:44px;border:0;background:none;font-size:24px}
+#log{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:6px}
+#log .m{max-width:80%;padding:8px 12px;border-radius:18px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}
+#log .a{align-self:flex-start;background:#2a1638;border-bottom-left-radius:6px}
+#log .u{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:6px}
+#log .sys{align-self:center;color:var(--mute);font-size:13px;text-align:center}
+#log .ty{align-self:flex-start;color:var(--mute);font-size:14px;padding:4px 12px}
+#chips{display:flex;gap:6px;overflow-x:auto;padding:6px 12px;scrollbar-width:none}
+#chips button{flex:none;border:1px solid var(--line);background:none;border-radius:999px;padding:8px 12px;font-size:14px;min-height:40px}
+#chat form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#chat input{flex:1;font:inherit;font-size:16px;color:var(--ink);background:#1d0f2a;border:1px solid var(--line);border-radius:999px;padding:10px 14px}
+#chat form button{width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:20px;font-weight:700}
+</style>
+<button id="ping" aria-label="Open message from Amy"><img src="p/amy.webp" alt="">Amy: are you there? <i>1</i></button>
+<section id="chat" role="dialog" aria-label="Chat with Amy">
+  <div class="hd"><img src="p/amy.webp" alt="Amy"><div><b>Amy</b><small id="st">last seen at the marina</small></div><span id="bat" aria-label="Amy's battery"><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="2.5"/><rect x="23" y="4" width="2.5" height="4" rx="1"/><rect id="batf" x="2" y="2" width="1.2" height="8" rx="1"/></svg><span id="batn">5%</span></span><button class="x" id="cx" aria-label="Close chat">×</button></div>
+  <div id="log" aria-live="polite"></div>
+  <div id="chips"></div>
+  <form id="f"><input id="msg" autocomplete="off" placeholder="Text Amy…" aria-label="Message to Amy"><button aria-label="Send">↑</button></form>
+</section>
+
+<script>
+{
+const N=6,track=document.getElementById('track'),dots=document.getElementById('dots');
+const pages=Array.from({length:N},(_,i)=>`<section class="pg"><img src="p/${i+1}.webp" alt="Page ${i+1} of 6" ${i>1?'loading="lazy"':''} draggable="false"></section>`).join('');
+const end=`<section class="end"><div>
+<h2>WHO WAS WAITING<br>AT THE <b>MARINA</b>?</h2>
+<p>Amy's phone is still on. Maybe she'll answer you.</p>
+<button class="cta main" data-m="The texting app will open here.">Text Amy</button>
+<a class="cta shop" href="#">Order the figurines</a>
+<button class="cta" id="obooks">Order the books<em>Coming soon</em></button>
+<button class="cta" id="again">Read again</button>
+<div id="note" aria-live="polite"></div>
+<div class="proto">Mask Originals · 360° Series Universe</div>
+</div></section>`;
+track.innerHTML=pages+end;
+const T=N+1;
+dots.innerHTML=Array.from({length:T},(_,i)=>`<button aria-label="${i<N?'Page '+(i+1):'End'}"></button>`).join('');
+const db=[...dots.children],prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count'),bar=document.querySelector('#bar i');
+let cur=0;
+const go=i=>{i=Math.max(0,Math.min(T-1,i));track.children[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest',inline:'center'})};
+const upd=()=>{cur=Math.round(track.scrollLeft/track.clientWidth);
+ count.textContent=cur<N?`${cur+1} / ${N}`:'The end';
+ bar.style.width=Math.min(100,(cur+1)/N*100)+'%';
+ db.forEach((d,i)=>d.setAttribute('aria-current',i===cur));
+ prev.disabled=cur===0;next.disabled=cur===T-1};
+track.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+addEventListener('resize',()=>go(cur));
+prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
+db.forEach((d,i)=>d.onclick=()=>go(i));
+addEventListener('keydown',e=>{if(e.target.closest?.('#chat'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+const note=document.getElementById('note');
+track.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>note.textContent=b.dataset.m);
+document.getElementById('again').onclick=()=>{note.textContent='';go(0)};
+upd();
+const I={series:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 9l5 3-5 3z"/>',comic:'<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 12h18M12 3v9"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',books:'<path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5z"/>',fig:'<circle cx="12" cy="6" r="3"/><path d="M8 21v-6l-2-4h12l-2 4v6z"/>'};
+const U=[
+ ['series','Series','The vertical series','A dark-comedy soap thriller in 90-second vertical episodes. Season 1: 60 episodes, four seasons mapped out.'],
+ ['comic','Comic','The comic','Amy: The Last 72 Hours — the story before the series, readable right here.'],
+ ['chat','Text Amy','Text Amy','An interactive chat where readers message Amy and she answers in character, extending the mystery.'],
+ ['books','Books','The books','Missing Amy, the official comics series, and The Origins, the novelization of the story behind the series.'],
+ ['fig','Figurines','The figurines','Real collectible figurines of the characters. First in the collection: Amy, on her Miami base.']];
+const nav=document.getElementById('uni'),sheet=document.getElementById('sheet');
+nav.innerHTML=U.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k==='comic'}"><svg viewBox="0 0 24 24">${I[k]}</svg><span>${l}</span></button>`).join('');
+const SHOP_URL=''; // paste the figurine shop link here
+const fi=document.getElementById('figimg'),bk=document.getElementById('bk');
+const show=(h,p,k)=>{sheet.querySelector('h3').textContent=h;sheet.querySelector('p').textContent=p;sheet.querySelector('.shop').hidden=k!=='fig';bk.hidden=k!=='books';fi.hidden=k!=='fig';document.getElementById('watch').hidden=k!=='series';const big=k==='books'||k==='series';document.body.classList.toggle('bk',big);if(big){const si=document.getElementById('scimg');si.src=k==='series'?'p/series.webp':'p/books.webp';si.alt=k==='series'?'Paradise Lies series poster':'Paradise Lies: Missing Amy comic and The Origins novel';si.className=k==='series'?'poster':''}if(k==='books'){fi.src='p/books.webp';fi.alt='Paradise Lies comic and novel covers';fi.className='wide'}else{fi.src='p/fig-amy.webp';fi.alt='Amy figurine on its Miami base';fi.className=''}sheet.classList.add('on')};
+bk.querySelectorAll('a').forEach(a=>a.onclick=e=>e.preventDefault());
+document.querySelectorAll('a.shop').forEach(a=>{if(SHOP_URL){a.href=SHOP_URL;a.target='_blank';a.rel='noopener'}else{a.insertAdjacentHTML('beforeend','<em>Coming soon</em>');a.onclick=e=>{e.preventDefault();if(!a.closest('#sheet'))note.textContent='The figurines are coming soon.'}}});
+nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{document.body.classList.remove('bk');
+ const was=b.getAttribute('aria-pressed')==='true'&&sheet.classList.contains('on');
+ nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ if(b.dataset.k==='chat'){sheet.classList.remove('on');openChat();return}
+ if(was){sheet.classList.remove('on');return}
+ const u=U.find(x=>x[0]===b.dataset.k);show(u[2],u[3],u[0])});
+/* ---------- Chat with Amy (scripted) ---------- */
+const chat=document.getElementById('chat'),log=document.getElementById('log'),chips=document.getElementById('chips'),inp=document.getElementById('msg'),ping=document.getElementById('ping'),st=document.getElementById('st');
+const R=a=>a[Math.floor(Math.random()*a.length)];
+// Things Amy wants passed on to Mac, in order. Edit freely.
+const CLUES=[
+ "the text came from a number i didn't know. 10:24 pm. it knew about the marina.",
+ "ask the head of security for the gate recordings. some of them are gone.",
+ "the doctor knew i was leaving before i told anyone. ask him why.",
+ "at the marina i knew who it was. not just the hand. i won't type the name.",
+ "whoever planned this didn't plan for what happened next."];
+let S={msgs:[],asked:false,mac:false,clue:0,n:0,seen:false,bat:5,dead:false};
+const setBat=()=>{document.getElementById('batn').textContent=S.bat+'%';document.getElementById('batf').setAttribute('width',Math.max(.6,S.bat*.24));if(S.dead){inp.disabled=true;inp.placeholder="Amy's phone is off";chips.style.display='none';st.textContent='offline';st.className='w'}};
+const add=(c,t,save=true)=>{const d=document.createElement('div');d.className='m '+c;if(c==='sys')d.className='sys';d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;if(save)S.msgs.push([c,t])};
+const CH=["Are you OK?","Where are you?","Who was at the marina?","Agent Mac is on it"];
+chips.innerHTML=CH.map(c=>`<button type="button">${c}</button>`).join('');
+let busy=false,q=[];
+const say=lines=>{q.push(...lines);if(!busy)pump()};
+const pump=()=>{if(!q.length){busy=false;if(S.dead)setBat();else{st.textContent='online';st.className=''}return}
+ busy=true;const t=q.shift();const ty=document.createElement('div');ty.className='ty';ty.textContent=t==='…'?'':'Amy is typing…';log.appendChild(ty);log.scrollTop=log.scrollHeight;
+ st.textContent='typing…';
+ setTimeout(()=>{ty.remove();if(t.startsWith('#')){add('sys',t.slice(1));st.textContent='offline';st.className='w'}else add('a',t);pump()},t.startsWith('#')?900:Math.min(2600,700+t.length*28))};
+const has=(t,r)=>r.test(t);
+function brain(raw){
+ const t=raw.toLowerCase();S.n++;
+ const macWord=/\b(mac|godfather|parrain|agent|fbi)\b/.test(t);
+ let out;
+ if(!S.mac&&((S.asked&&/\b(yes|yeah|yep|yup|sure|ok|oui|he is|he's on)\b/.test(t))||(macWord&&/\b(on it|on the case|sur l'affaire|sent me|is here|working)\b/.test(t)))&&!/\b(no|not|non|pas|who)\b/.test(t)){
+  S.mac=true;out=["ok.","then tell him this. only him.",CLUES[S.clue++]];
+ }else if(S.asked&&!S.mac&&/\b(no|nope|non|dunno|don't know|who)\b/.test(t)){
+  out=["then find him.","agent mac. fbi. he's my godfather.","he's the only one i trust in this place."];
+ }else if(S.mac&&(macWord||/\b(more|else|anything|info|clue|what|and|tell)\b/.test(t))){
+  out=S.clue<CLUES.length?[R(["one more thing.","tell mac this too.","ok. listen."]),CLUES[S.clue++]]:["that's everything i can say.","they're reading this. i'm sure of it."];
+ }else if(has(t,/\b(phone|battery|charge|charger|batterie|portable)\b/))out=["it's all i have left.",S.bat+"%. i can't waste it."];
+ else if(has(t,/\b(hi|hey|hello|yo|salut|bonjour|coucou)\b/))out=[R(["who is this?","how did you get this number?"])];
+ else if(has(t,/\b(ok|okay|safe|alive|fine|hurt|ça va|vas bien)\b/))out=["i'm ok. for now.","don't text after midnight. they check my phone."];
+ else if(has(t,/\b(where|où|ou es)\b/))out=[R(["i don't know. an empty room.","a room. empty. nothing on the walls."]),"i don't know how i got here."];
+ else if(has(t,/\b(marina|hand|who was|qui|boat|yacht|you\?)/))out=["you saw it too?","i knew who it was.","don't ask me for a name."];
+ else if(has(t,/\b(remember|happened|memory|souviens|rappelle|passé)\b/))out=["i don't remember anything after the marina.","i woke up here."];
+ else if(has(t,/\b(dad|daddy|father|papa|père|pere|rapper|rap)\b/))out=[R(["don't ask me about him.","not him. anything else.","i'm not talking about my dad. not now."])];
+ else if(has(t,/\b(baby|pregnant|girlfriend|bébé|bebe|enceinte)\b/))out=["that's their business.","don't ask me about that house."];
+ else if(has(t,/\b(doctor|surgeon|money|envelope|chirurgien|argent)\b/))out=["he helped me.","or he wanted me to think he did."];
+ else if(has(t,/\b(badge|gate|exit|prison)\b/))out=["every door. every hour. they log everything.","paradise lakes isn't a home."];
+ else if(has(t,/\b(victoria|morgan|partner)\b/))out=["victoria's with him? good.","she reads files. tell her to read mine."];
+ else if(has(t,/\b(police|cops|911|flic)\b/))out=["no police.","they'd only make it worse."];
+ else if(has(t,/\b(help|aider|aide)\b/))out=["you want to help?","find mac."];
+ else out=[R(["i can't answer that.","not here. they read everything.","i'm being watched. careful what you ask.","…"])];
+ if(S.off){S.off=false;out.unshift("sorry. someone came in.")}
+ else if(S.n>2&&Math.random()<.18&&!S.mac){S.off=true;out=["wait.","#Amy went offline"]}
+ if(!S.asked&&(S.n>=2||macWord)&&!S.mac){S.asked=true;out.push("is mac on this? agent mac.")}
+ if(S.n%3===0&&S.bat>0){S.bat--;
+  if(S.bat===2)out.push("2%.");
+  if(S.bat===1)out.push("1%. tell mac everything i told you.");
+  if(S.bat===0){S.dead=true;out.push("#Amy's phone died")}}
+ return out}
+function send(t){t=t.trim();if(!t||S.dead)return;add('u',t);say(brain(t));setTimeout(setBat,600)}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();send(inp.value);inp.value=''});
+chips.querySelectorAll('button').forEach(b=>b.onclick=()=>send(b.textContent));
+function openChat(){ping.classList.remove('on');S.seen=true;chat.classList.add('on');
+ if(!log.children.length){add('sys','Amy is a fictional character. This is an interactive story.');say(["are you there?","i only have my phone. 5% battery.","i can't talk long."])}
+ setTimeout(()=>inp.focus({preventScroll:true}),50)}
+document.getElementById('cx').onclick=()=>chat.classList.remove('on');
+ping.onclick=openChat;
+track.querySelector('.cta.main').onclick=openChat;
+document.getElementById('obooks').onclick=()=>{const nb=nav.querySelector('[data-k=books]');if(!(nb.getAttribute('aria-pressed')==='true'&&sheet.classList.contains('on')))nb.click();sheet.scrollIntoView({block:'nearest'})};
+track.addEventListener('scroll',()=>{if(cur>=4&&!S.seen&&!chat.classList.contains('on'))ping.classList.add('on')},{passive:true});
+addEventListener('keydown',e=>{if(e.key==='Escape')chat.classList.remove('on')});
+window.claude?.hot?.snapshot?.(()=>({msgs:S.msgs,asked:S.asked,mac:S.mac,clue:S.clue,n:S.n,seen:S.seen,bat:S.bat,dead:S.dead}));
+const boot=d=>{if(d&&d.msgs){Object.assign(S,d);S.msgs=[];d.msgs.forEach(([c,t])=>add(c,t))}setBat()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+
+document.getElementById('pro').onclick=()=>show('For platforms & partners','Watch the pilot at studiolo.world/paradise-lies · Press kit and licensing: studiolo@studiolo.world');
+}
+</script>
+</body>
+</html>
