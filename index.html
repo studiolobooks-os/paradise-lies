@@ -129,16 +129,16 @@ body.bk main,body.bk #dots{display:none}body.bk #showcase{display:flex}body.bk #
 #log .ty{align-self:flex-start;color:var(--mute);font-size:14px;padding:4px 12px}
 #chips{display:flex;gap:6px;overflow-x:auto;padding:6px 12px;scrollbar-width:none}
 #chips button{flex:none;border:1px solid var(--line);background:none;border-radius:999px;padding:8px 12px;font-size:14px;min-height:40px}
-#chat form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#chat .f{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);padding-bottom:max(10px,env(safe-area-inset-bottom))}
 #chat input{flex:1;font:inherit;font-size:16px;color:var(--ink);background:#1d0f2a;border:1px solid var(--line);border-radius:999px;padding:10px 14px}
-#chat form button{width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:20px;font-weight:700}
+#chat .f button{width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:20px;font-weight:700}
 </style>
 <button id="ping" aria-label="Open message from Amy"><img src="p/amy.webp" alt="">Amy: are you there? <i>1</i></button>
 <section id="chat" role="dialog" aria-label="Chat with Amy">
   <div class="hd"><img src="p/amy.webp" alt="Amy"><div><b>Amy</b><small id="st">last seen at the marina</small></div><span id="bat" aria-label="Amy's battery"><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="2.5"/><rect x="23" y="4" width="2.5" height="4" rx="1"/><rect id="batf" x="2" y="2" width="1.2" height="8" rx="1"/></svg><span id="batn">5%</span></span><button class="x" id="cx" aria-label="Close chat">×</button></div>
   <div id="log" aria-live="polite"></div>
   <div id="chips"></div>
-  <form id="f"><input id="msg" autocomplete="off" placeholder="Text Amy…" aria-label="Message to Amy"><button aria-label="Send">↑</button></form>
+  <div id="f" class="f"><input id="msg" autocomplete="off" enterkeyhint="send" placeholder="Text Amy…" aria-label="Message to Amy"><button type="button" id="sendb" aria-label="Send">↑</button></div>
 </section>
 
 <script>
@@ -250,7 +250,9 @@ function brain(raw){
   if(S.bat===0){S.dead=true;out.push("#Amy's phone died")}}
  return out}
 function send(t){t=t.trim();if(!t||S.dead)return;add('u',t);say(brain(t));setTimeout(setBat,600)}
-document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();send(inp.value);inp.value=''});
+const go2=()=>{send(inp.value);inp.value=''};
+document.getElementById('sendb').addEventListener('click',go2);
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();go2()}});
 chips.querySelectorAll('button').forEach(b=>b.onclick=()=>send(b.textContent));
 function openChat(){ping.classList.remove('on');S.seen=true;chat.classList.add('on');
  if(!log.children.length){add('sys','Amy is a fictional character. This is an interactive story.');say(["are you there?","i only have my phone. 5% battery.","i can't talk long."])}
